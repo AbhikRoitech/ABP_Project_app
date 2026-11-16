@@ -201,13 +201,18 @@ sap.ui.define([
 				NewLocationText: sNewLocationText,
 				NewBuildingId: sNewBuildingId,
 				NewBuildingText: sNewBuildingText,
-				RetirementDate: oEmpData.RetirementDate || "",
+				// Send as "yyyy-MM-dd" (date only), not as a Date object
+				RetirementDate: oEmpData.RetirementDate ? dateInst.format(new Date(oEmpData.RetirementDate)) : "",
+				EL: oEmpData.EL || "", // Accumulated Earned Leave (Retirement)
+				service_year: oEmpData.service_year || "", // Completed Years of Service (Retirement)
 				Edit: false,
 				Submit: false
 			};
 
 			if (sAction !== "R2") {
 				delete oEntry.RetirementDate;
+				delete oEntry.EL;
+				delete oEntry.service_year;
 			}
 			if (sAction === "C1") {
 				oEntry.Edit = "";
@@ -237,7 +242,7 @@ sap.ui.define([
 
 			var that = oController;
 			oView.setBusy(true);
-			console.log("OData CREATE →", sEntitySet, JSON.parse(JSON.stringify(oEntry)));
+			console.log("OData CREATE â†’", sEntitySet, JSON.parse(JSON.stringify(oEntry)));
 			oModel.create(sEntitySet, oEntry, {
 				success: function (oData, response) {
 					var oViewModel = that.getView().getModel("employeeModel");

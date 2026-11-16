@@ -412,6 +412,14 @@ sap.ui.define([
 					}
 				}
 			}
+			// Retirement (HRBP): employee selected by the user -> details are loaded automatically
+			// after the effective date is filled (see success handler below)
+			var bAutoLoadRetirement = typeof oEvent !== "string" && !!oEvent && typeof oEvent.getSource === "function" &&
+				/empSelectHR$/.test(oEvent.getSource().getId()) &&
+				this.getView().getModel("stateModel").getProperty("/selectedAction") === "R2";
+			if (bAutoLoadRetirement) {
+				this.oSelectedDateCopy = null; // new employee -> use this employee's effective date
+			}
 
 			var oView = this.getView();
 			var oEmpModel = oView.getModel("employeeModel");
@@ -485,6 +493,8 @@ sap.ui.define([
 							Status: oSrvData.Status || "Open",
 							NewRm1Designation: oSrvData.NewRm1Designation || "",
 							NewMatrixManagerDesig: oSrvData.NewMatrixManagerDesig || "",
+							EL: oSrvData.EL || "", // Accumulated Earned Leave (Retirement)
+							service_year: oSrvData.service_year || "", // Completed Years of Service (Retirement)
 							RetirementDate: oSrvData.RetirementDate || ""
 						});
 						// ENABLE FOOTER
@@ -507,6 +517,16 @@ sap.ui.define([
 						}
 						if (that.oSelectedDateCopy) {
 							oView.getModel("employeeModel").setProperty("/EffectiveDate", that.oSelectedDateCopy);
+						}
+						// Retirement (HRBP): effective date is auto-filled -> load the details automatically,
+						// same as when the user changes the effective date manually (handleDateChange)
+						if (bAutoLoadRetirement) {
+							setTimeout(function () {
+								var oDatePickerHR = that.byId("datePickerHR");
+								if (oDatePickerHR && oDatePickerHR.getDateValue()) {
+									that.handleDateChange({ getSource: function () { return oDatePickerHR; } });
+								}
+							}, 0);
 						}
 
 					} else {
@@ -630,6 +650,8 @@ sap.ui.define([
 							NewRm1Designation: oSrvData.NewRm1Designation || "",
 							NewMatrixManagerDesig: oSrvData.NewMatrixManagerDesig || "",
 							MatrixManagerSelected: !!(oSrvData.NewMatrixManagerId && oSrvData.NewMatrixManagerId.replace(/^0+/, "")),
+							EL: oSrvData.EL || "", // Accumulated Earned Leave (Retirement)
+							service_year: oSrvData.service_year || "", // Completed Years of Service (Retirement)
 							RetirementDate: oSrvData.RetirementDate || ""
 						});
 						// ENABLE FOOTER
@@ -681,8 +703,8 @@ sap.ui.define([
 							}
 						}
 
-						// --- 🔹 Manager Action Select ---
-						// var oActionSelect = that.byId("empComboBoxMGR"); // ✅ correct ID from XML
+						// --- ðŸ”¹ Manager Action Select ---
+						// var oActionSelect = that.byId("empComboBoxMGR"); // âœ… correct ID from XML
 						// if (oActionSelect) {
 						// 	oActionSelect.setSelectedKey(""); // clear first
 						// 	var actionValue = (sActionText === "Confirmation" || sActionText === "Probation Extension") ?
@@ -789,7 +811,7 @@ sap.ui.define([
 										}
 										// Transfer ComboBoxes (T1 only)
 										if (sActionKey === "T1") {
-											console.log("T1 pre-populate →", "NewSbuId:", oSrvData.NewSbuId, "NewOrgunitId:", oSrvData.NewOrgunitId, "NewLocationId:", oSrvData.NewLocationId, "NewBuildingId:", oSrvData.NewBuildingId, "NewDesignation:", oSrvData.NewDesignation);
+											console.log("T1 pre-populate â†’", "NewSbuId:", oSrvData.NewSbuId, "NewOrgunitId:", oSrvData.NewOrgunitId, "NewLocationId:", oSrvData.NewLocationId, "NewBuildingId:", oSrvData.NewBuildingId, "NewDesignation:", oSrvData.NewDesignation);
 											that._loadOData("/NewSBUSet", [], "newSBUModel", function () {
 												var oSBU = oView.byId("newSBUTransfer");
 												if (oSBU && oSrvData.NewSbuId) {
@@ -824,7 +846,7 @@ sap.ui.define([
 							}
 						}
 
-						// --- 🔹 Show/Hide Boxes (if still used somewhere)
+						// --- ðŸ”¹ Show/Hide Boxes (if still used somewhere)
 						var oShowHideModel = oView.getModel("showHideModel");
 						if (oShowHideModel) {
 							oShowHideModel.setProperty("/VisibleConfirmationBox", sActionText === "Confirmation");
@@ -992,8 +1014,8 @@ sap.ui.define([
 			// If any field missing, show bullet-style message
 			if (aMissingFields.length > 0) {
 				// const sMessage =
-				// 	"Please check the following points before submitting:\n\n• " +
-				// 	aMissingFields.join("\n• ");
+				// 	"Please check the following points before submitting:\n\nâ€¢ " +
+				// 	aMissingFields.join("\nâ€¢ ");
 
 				//Added by Arnab.
 				const sMessage =
@@ -1001,10 +1023,10 @@ sap.ui.define([
 					aMissingFields.join("\n\u2022 ");
 
 				sap.m.MessageBox.error(sMessage);
-				return false; // ❌ validation failed
+				return false; // âŒ validation failed
 			}
 
-			return true; // ✅ validation passed
+			return true; // âœ… validation passed
 		},
 		loadTrackClaimsData: function () {
 			var oView = this.getView();
@@ -1297,7 +1319,7 @@ sap.ui.define([
 			// var sRole = this.getView().byId("roleComboBox").getSelectedKey();
 
 			// if (!sRole) {
-			// 	// No role selected → show warning and stop
+			// 	// No role selected â†’ show warning and stop
 			// 	sap.m.MessageToast.show("Please select a role first");
 			// 	return;
 			// } else {
@@ -1383,7 +1405,7 @@ sap.ui.define([
 					key: 5,
 					text: "BELOW EXPECTATIONS"
 				}],
-				// ✅ map from OData only if value exists
+				// âœ… map from OData only if value exists
 				Quantity: oSrvData && oSrvData.QuntityOfOutput ? oSrvData.QuntityOfOutput : "",
 				Quality: oSrvData && oSrvData.QalityOfOutput ? oSrvData.QalityOfOutput : "",
 				Responsibility: oSrvData && oSrvData.SenseOfResponsibility ? oSrvData.SenseOfResponsibility : "",
@@ -2157,8 +2179,7 @@ sap.ui.define([
 		 * picked, warn the user instead of saving/submitting an empty value.
 		 *
 		 * @returns {boolean} true when nothing is pending
-
-		*/
+		 */
 		_validateMatrixManager: function () {
 			var oView = this.getView();
 			var sAction = oView.getModel("stateModel").getProperty("/selectedAction");
@@ -2193,7 +2214,7 @@ sap.ui.define([
 			var bValid = true;
 			var oView = this.getView();
 
-			// SBU → Org Unit: if SBU selected, Org Unit is mandatory
+			// SBU â†’ Org Unit: if SBU selected, Org Unit is mandatory
 			var oSBU = this.byId("newSBUTransfer");
 			var oOrgUnit = this.byId("newOrgUnit");
 			if (oSBU && oSBU.getSelectedKey()) {
@@ -2206,7 +2227,7 @@ sap.ui.define([
 				}
 			}
 
-			// Location → Building: mandatory only when buildings exist for the selected location
+			// Location â†’ Building: mandatory only when buildings exist for the selected location
 			var oBuilding = this.byId("newBuilding");
 			var oBuildingModel = oView.getModel("newBuildingModel");
 			var aBuildings = oBuildingModel ? oBuildingModel.getProperty("/results") || [] : [];

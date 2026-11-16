@@ -1,8 +1,8 @@
 <mvc:View height="100%" controllerName="empletter.zemployeeletter.controller.InitialScreen" xmlns:core="sap.ui.core"
 	xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.ui.layout.form" xmlns:html="http://www.w3.org/1999/xhtml">
 	<Page id="idPage" showHeader="false" title="My Worklist" enableScrolling="true" showFooter="true" class="page_class">
-		<!-- 🔽 Direct Role Tabs -->
-		<!-- 🔽 Tabs -->
+		<!-- ðŸ”½ Direct Role Tabs -->
+		<!-- ðŸ”½ Tabs -->
 		<IconTabBar id="roleActionTabBar" headerMode="Inline" expandable="false" selectedKey="EMP" select=".onRoleTabSelect">
 			<items>
 				<!-- EMPLOYEE TAB -->
@@ -173,7 +173,7 @@
 				</IconTabFilter>
 			</items>
 		</IconTabBar>
-		<!-- 🔽 Footer -->
+		<!-- ðŸ”½ Footer -->
 		<footer>
 			<OverflowToolbar visible="{footerModel>/visible}">
 				<Button type="Back" text="{i18n>Back}" class="normalBtn" press=".onBackPress"/>

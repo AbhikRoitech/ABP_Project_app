@@ -27,17 +27,24 @@
 			</f:SimpleForm>
 		</VBox>
 		<VBox alignItems="Center" class="sapUiLargeMarginTop">
+			<!-- Accumulated Earned Leave (Retirement only) - EL from OData -->
+			<HBox alignItems="Center" justifyContent="Center" class="sapUiMediumMarginBottom" width="100%">
+				<Label text="Accumulated Earned Leave" width="250px" textAlign="Right" class="compactLabel sapUiSmallMarginEnd"/>
+				<Text text=":" class="compactLabel sapUiTinyMarginBeginEnd"/>
+				<Input id="idAccumulatedEL" width="250px" class="compactLabel" value="{employeeModel>/EL}"
+					editable="false" textAlign="Center"/>
+			</HBox>
 			<HBox alignItems="Center" justifyContent="Center" class="sapUiMediumMarginBottom" width="100%">
 				<Label text="Completed Years of Service" width="250px" textAlign="Right" class="compactLabel sapUiSmallMarginEnd"/>
 				<Text text=":" class="compactLabel sapUiTinyMarginBeginEnd"/>
-				<Input id="idCompletedYears" width="250px" class="compactLabel" value="{employeeModel>/RetirementDate}"
+				<Input id="idCompletedYears" width="250px" class="compactLabel" value="{employeeModel>/service_year}"
 					editable="false" textAlign="Center"/>
 			</HBox>
 			<HBox alignItems="Center" justifyContent="Center" class="sapUiMediumMarginBottom" width="100%">
 				<Label text="Letter Generation Date" width="250px" textAlign="Right" class="compactLabel sapUiSmallMarginEnd"/>
 				<Text text=":" class="compactLabel sapUiTinyMarginBeginEnd"/>
 				<DatePicker id="idRetirementDate" width="250px" class="compactLabel" displayFormat="dd-MM-yyyy" valueFormat="dd-MM-yyyy"
-					value="{ path: 'TaxExemption>/Betrg', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd-MM-yyyy' } }"
+					value="{ path: 'employeeModel>/RetirementDate', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd-MM-yyyy' } }"
 					editable="{= ${stateModel>/isEditable} !== false &amp;&amp; (${editableNonEditableModel>/FoodWallDis} ? true : false) }" textAlign="Center" liveChange="onFWChange"/>
 			</HBox>
 		</VBox>

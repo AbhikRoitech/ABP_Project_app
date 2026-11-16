@@ -212,7 +212,7 @@
 					<!--			</layoutData>-->
 					<!--		</TextArea>-->
 					<!-- User name just below the textarea -->
-					<!--		<Text text="– Rajesh" class="commentUserName"/>-->
+					<!--		<Text text="â€“ Rajesh" class="commentUserName"/>-->
 					<!--	</VBox>-->
 					<!--	<core:Icon src="sap-icon://accept" class="iconGreen" size="1rem"/>-->
 					<!--</HBox>-->
