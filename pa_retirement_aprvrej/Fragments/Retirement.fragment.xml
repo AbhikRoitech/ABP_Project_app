@@ -27,18 +27,25 @@
 			</f:SimpleForm>
 		</VBox>
 		<VBox alignItems="Center" class="sapUiLargeMarginTop">
+			<!-- Accumulated Earned Leave - EL from OData -->
+			<HBox alignItems="Center" justifyContent="Center" class="sapUiMediumMarginBottom" width="100%">
+				<Label text="Accumulated Earned Leave" width="250px" textAlign="Right" class="compactLabel sapUiSmallMarginEnd"/>
+				<Text text=":" class="compactLabel sapUiTinyMarginBeginEnd"/>
+				<Input id="idAccumulatedEL" width="250px" class="compactLabel" value="{employeeModel>/EL}"
+					editable="false" textAlign="Center"/>
+			</HBox>
 			<HBox alignItems="Center" justifyContent="Center" class="sapUiMediumMarginBottom" width="100%">
 				<Label text="Completed Years of Service" width="250px" textAlign="Right" class="compactLabel sapUiSmallMarginEnd"/>
 				<Text text=":" class="compactLabel sapUiTinyMarginBeginEnd"/>
-				<Input id="idCompletedYears" width="250px" class="compactLabel" value="{TaxExemption>/Betrg}"
-					editable="{= ${editableNonEditableModel>/FoodWallDis} ? true : false}" textAlign="Center" liveChange="onFWChange"/>
+				<Input id="idCompletedYears" width="250px" class="compactLabel" value="{employeeModel>/service_year}"
+					editable="false" textAlign="Center"/>
 			</HBox>
 			<HBox alignItems="Center" justifyContent="Center" class="sapUiMediumMarginBottom" width="100%">
 				<Label text="Effective Date of Retirement" width="250px" textAlign="Right" class="compactLabel sapUiSmallMarginEnd"/>
 				<Text text=":" class="compactLabel sapUiTinyMarginBeginEnd"/>
 				<DatePicker id="idRetirementDate" width="250px" class="compactLabel" displayFormat="dd-MM-yyyy" valueFormat="dd-MM-yyyy"
-					value="{ path: 'TaxExemption>/Betrg', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd-MM-yyyy' } }"
-					editable="{= ${editableNonEditableModel>/FoodWallDis} ? true : false}" textAlign="Center" liveChange="onFWChange"/>
+					value="{ path: 'employeeModel>/RetirementDate', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd-MM-yyyy' } }"
+					editable="true" textAlign="Center"/>
 			</HBox>
 		</VBox>
 	</VBox>

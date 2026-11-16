@@ -3,8 +3,9 @@ sap.ui.define([
 	"sap/ui/model/json/JSONModel",
 	"../model/formatter",
 	"sap/ui/model/Filter",
-	"sap/ui/model/FilterOperator"
-], function (BaseController, JSONModel, formatter, Filter, FilterOperator) {
+	"sap/ui/model/FilterOperator",
+	"sap/m/MessageBox"
+], function (BaseController, JSONModel, formatter, Filter, FilterOperator, MessageBox) {
 	"use strict";
 
 	return BaseController.extend("in.abp.hr.retirement.controller.Worklist", {
@@ -111,11 +112,14 @@ sap.ui.define([
 							MM_EmpID: oSrvData.MatrixManagerName.replace(/^0+/, "") || "",
 							MM_Designation: oSrvData.MatrixManagerDesig || "",
 							NewRM: oSrvData.NewRm1Name || "",
-							Status: oSrvData.Status || "Open"
+							Status: oSrvData.Status || "Open",
+							EL: oSrvData.EL || "", // Accumulated Earned Leave
+							service_year: oSrvData.service_year || "", // Completed Years of Service
+							RetirementDate: oSrvData.RetirementDate || "" // Effective Date of Retirement
 						});
 
 						// Bind feedback model
-						this.setEmployeeAndFeedbackModel(oSrvData);
+						if (typeof this.setEmployeeAndFeedbackModel === "function") { this.setEmployeeAndFeedbackModel(oSrvData); }
 
 					} else {
 						sap.m.MessageToast.show("No data found for employee " + sEmpId);
@@ -129,6 +133,49 @@ sap.ui.define([
 				}
 			});
 		},
+		/* ROITech: Approve / Reject -> POST /RetirementSet (RETIREMENTSET_CREATE_ENTITY) */
+		onApprove: function () {
+			this._submitDecision("APP");
+		},
+
+		onReject: function () {
+			this._submitDecision("REJ");
+		},
+
+		_submitDecision: function (sOperation) {
+			var oView = this.getView();
+			var oDataModel = this.getOwnerComponent().getModel();
+			var oEmployeeModel = oView.getModel("employeeModel");
+			var oRetDate = oEmployeeModel.getProperty("/RetirementDate");
+			var sRetDate = oRetDate ? sap.ui.core.format.DateFormat.getDateInstance({ pattern: "yyyy-MM-dd" }).format(new Date(oRetDate)) : "";
+
+			var oPayload = {
+				Operation: sOperation,
+				EmpId: oEmployeeModel.getProperty("/EmpId"),
+				ActionId: this.actId || "",
+				RetirementDate: sRetDate // Effective Date of Retirement (editable), "yyyy-MM-dd"
+			};
+			oView.setBusy(true);
+			oDataModel.create("/RetirementSet", oPayload, {
+				success: function () {
+					oView.setBusy(false);
+					var sMsg = sOperation === "APP" ? "The request has been approved successfully." : "The request has been rejected.";
+					MessageBox.success(sMsg, {
+						title: "Success",
+						onClose: function () {
+							oView.setBusy(true);
+							var oParams = new URLSearchParams(window.location.search);
+							window.location.href = window.location.origin + "/sap/bc/ui2/flp?sap-client=" + (oParams.get("sap-client") || "200") +
+								"&sap-language=" + (oParams.get("sap-language") || "EN") + "#WorkflowTask-displayInbox?allItems=true";
+						}
+					});
+				},
+				error: function () {
+					oView.setBusy(false);
+					MessageBox.error("Operation failed. Please try again.");
+				}
+			});
+		}
 
 	});
 });
