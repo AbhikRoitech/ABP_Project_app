@@ -1,0 +1,373 @@
+<?xml version="1.0"?>
+
+<UI5RepMapping version="1.0" xmlns="sap.ui5.tools.repository.mapping">
+ <MappingEntries>
+
+  <MappingEntry
+   path              = "Component.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "Component.js" />
+
+  <MappingEntry
+   path              = "Fragments"
+   is_folder         = "X"
+   internal_rep      = ""
+   internal_rep_path = "" />
+
+  <MappingEntry
+   path              = "Fragments/ReDesignation.fragment.xml"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "Fragments/ReDesignation.fragment.xml" />
+
+  <MappingEntry
+   path              = "controller"
+   is_folder         = "X"
+   internal_rep      = ""
+   internal_rep_path = "" />
+
+  <MappingEntry
+   path              = "controller/App.controller.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "controller/App.controller.js" />
+
+  <MappingEntry
+   path              = "controller/BaseController.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "controller/BaseController.js" />
+
+  <MappingEntry
+   path              = "controller/ErrorHandler.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "controller/ErrorHandler.js" />
+
+  <MappingEntry
+   path              = "controller/NotFound.controller.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "controller/NotFound.controller.js" />
+
+  <MappingEntry
+   path              = "controller/Object.controller.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "controller/Object.controller.js" />
+
+  <MappingEntry
+   path              = "controller/Worklist.controller.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "controller/Worklist.controller.js" />
+
+  <MappingEntry
+   path              = "css"
+   is_folder         = "X"
+   internal_rep      = ""
+   internal_rep_path = "" />
+
+  <MappingEntry
+   path              = "css/style.css"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "css/style.css" />
+
+  <MappingEntry
+   path              = "i18n"
+   is_folder         = "X"
+   internal_rep      = ""
+   internal_rep_path = "" />
+
+  <MappingEntry
+   path              = "i18n/i18n.properties"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "i18n/i18n.properties" />
+
+  <MappingEntry
+   path              = "index.html"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "index.html" />
+
+  <MappingEntry
+   path              = "localService"
+   is_folder         = "X"
+   internal_rep      = ""
+   internal_rep_path = "" />
+
+  <MappingEntry
+   path              = "localService/metadata.xml"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "localService/metadata.xml" />
+
+  <MappingEntry
+   path              = "localService/mockserver.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "localService/mockserver.js" />
+
+  <MappingEntry
+   path              = "manifest.json"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "manifest.json" />
+
+  <MappingEntry
+   path              = "model"
+   is_folder         = "X"
+   internal_rep      = ""
+   internal_rep_path = "" />
+
+  <MappingEntry
+   path              = "model/formatter.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "model/formatter.js" />
+
+  <MappingEntry
+   path              = "model/models.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "model/models.js" />
+
+  <MappingEntry
+   path              = "test"
+   is_folder         = "X"
+   internal_rep      = ""
+   internal_rep_path = "" />
+
+  <MappingEntry
+   path              = "test.html"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test.html" />
+
+  <MappingEntry
+   path              = "test/initMockServer.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/initMockServer.js" />
+
+  <MappingEntry
+   path              = "test/integration"
+   is_folder         = "X"
+   internal_rep      = ""
+   internal_rep_path = "" />
+
+  <MappingEntry
+   path              = "test/integration/AllJourneys.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/integration/AllJourneys.js" />
+
+  <MappingEntry
+   path              = "test/integration/NavigationJourney.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/integration/NavigationJourney.js" />
+
+  <MappingEntry
+   path              = "test/integration/NotFoundJourney.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/integration/NotFoundJourney.js" />
+
+  <MappingEntry
+   path              = "test/integration/ObjectJourney.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/integration/ObjectJourney.js" />
+
+  <MappingEntry
+   path              = "test/integration/WorklistJourney.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/integration/WorklistJourney.js" />
+
+  <MappingEntry
+   path              = "test/integration/arrangements"
+   is_folder         = "X"
+   internal_rep      = ""
+   internal_rep_path = "" />
+
+  <MappingEntry
+   path              = "test/integration/arrangements/Startup.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/integration/arrangements/Startup.js" />
+
+  <MappingEntry
+   path              = "test/integration/opaTests.qunit.html"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/integration/opaTests.qunit.html" />
+
+  <MappingEntry
+   path              = "test/integration/opaTests.qunit.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/integration/opaTests.qunit.js" />
+
+  <MappingEntry
+   path              = "test/integration/pages"
+   is_folder         = "X"
+   internal_rep      = ""
+   internal_rep_path = "" />
+
+  <MappingEntry
+   path              = "test/integration/pages/App.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/integration/pages/App.js" />
+
+  <MappingEntry
+   path              = "test/integration/pages/Browser.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/integration/pages/Browser.js" />
+
+  <MappingEntry
+   path              = "test/integration/pages/Common.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/integration/pages/Common.js" />
+
+  <MappingEntry
+   path              = "test/integration/pages/NotFound.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/integration/pages/NotFound.js" />
+
+  <MappingEntry
+   path              = "test/integration/pages/Object.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/integration/pages/Object.js" />
+
+  <MappingEntry
+   path              = "test/integration/pages/Worklist.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/integration/pages/Worklist.js" />
+
+  <MappingEntry
+   path              = "test/integration/pages/shareOptions.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/integration/pages/shareOptions.js" />
+
+  <MappingEntry
+   path              = "test/mockServer.html"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/mockServer.html" />
+
+  <MappingEntry
+   path              = "test/testsuite.qunit.html"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/testsuite.qunit.html" />
+
+  <MappingEntry
+   path              = "test/testsuite.qunit.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/testsuite.qunit.js" />
+
+  <MappingEntry
+   path              = "test/unit"
+   is_folder         = "X"
+   internal_rep      = ""
+   internal_rep_path = "" />
+
+  <MappingEntry
+   path              = "test/unit/AllTests.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/unit/AllTests.js" />
+
+  <MappingEntry
+   path              = "test/unit/helper"
+   is_folder         = "X"
+   internal_rep      = ""
+   internal_rep_path = "" />
+
+  <MappingEntry
+   path              = "test/unit/helper/FakeI18nModel.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/unit/helper/FakeI18nModel.js" />
+
+  <MappingEntry
+   path              = "test/unit/model"
+   is_folder         = "X"
+   internal_rep      = ""
+   internal_rep_path = "" />
+
+  <MappingEntry
+   path              = "test/unit/model/formatter.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/unit/model/formatter.js" />
+
+  <MappingEntry
+   path              = "test/unit/model/models.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/unit/model/models.js" />
+
+  <MappingEntry
+   path              = "test/unit/unitTests.qunit.html"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/unit/unitTests.qunit.html" />
+
+  <MappingEntry
+   path              = "test/unit/unitTests.qunit.js"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "test/unit/unitTests.qunit.js" />
+
+  <MappingEntry
+   path              = "view"
+   is_folder         = "X"
+   internal_rep      = ""
+   internal_rep_path = "" />
+
+  <MappingEntry
+   path              = "view/App.view.xml"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "view/App.view.xml" />
+
+  <MappingEntry
+   path              = "view/NotFound.view.xml"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "view/NotFound.view.xml" />
+
+  <MappingEntry
+   path              = "view/Object.view.xml"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "view/Object.view.xml" />
+
+  <MappingEntry
+   path              = "view/ObjectNotFound.view.xml"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "view/ObjectNotFound.view.xml" />
+
+  <MappingEntry
+   path              = "view/Worklist.view.xml"
+   is_folder         = ""
+   internal_rep      = "B"
+   internal_rep_path = "view/Worklist.view.xml" />
+
+ </MappingEntries>
+</UI5RepMapping>
