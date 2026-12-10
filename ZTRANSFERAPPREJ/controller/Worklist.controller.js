@@ -60,7 +60,7 @@ sap.ui.define(
               var params = new URLSearchParams(queryString);
               _self.empId = params.get("EmpId");
               _self.actId = params.get("ActId");
-              _self.InstanceID = params.get("InstanceID");
+              _self.InstanceID = params.get("RequestId") || params.get("InstanceID");
             }
             this.loadEmployeeData(_self.empId, _self.actId, _self.loginId);
           } else {
@@ -97,7 +97,7 @@ sap.ui.define(
           ];
           // Open Task: pass workflow InstanceID (from SWFVISU URL) to backend
           if (this.InstanceID) {
-            aFilters.push(new sap.ui.model.Filter("InstanceID", sap.ui.model.FilterOperator.EQ, this.InstanceID));
+            aFilters.push(new sap.ui.model.Filter("RequestId", sap.ui.model.FilterOperator.EQ, this.InstanceID));
           }
           oView.setBusy(true);
           oDataModel.read("/MyWorkListCnfrmSet", {

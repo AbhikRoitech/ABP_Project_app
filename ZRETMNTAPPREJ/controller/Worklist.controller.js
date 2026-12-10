@@ -4,8 +4,9 @@ sap.ui.define([
 	"../model/formatter",
 	"sap/ui/model/Filter",
 	"sap/ui/model/FilterOperator",
-	"sap/m/MessageBox"
-], function (BaseController, JSONModel, formatter, Filter, FilterOperator, MessageBox) {
+	"sap/m/MessageBox",
+	"sap/m/MessageToast"
+], function (BaseController, JSONModel, formatter, Filter, FilterOperator, MessageBox, MessageToast) {
 	"use strict";
 
 	return BaseController.extend("in.abp.hr.retirement.controller.Worklist", {
@@ -49,35 +50,96 @@ sap.ui.define([
 			oContainer.addItem(this._oCurrentFragment);
 		},
 		_getStartupParameters: function () {
-			// Call OData read with default EmpId
-			var hash = window.location.hash; // e.g., "#zletteraporove-approve?EmpId=00011915&ActId=Z7"
-			// Split hash to get query string
-			if (hash) {
-				var _self = this;
-				_self.loginId = sap.ushell.Container.getService("UserInfo").getId();
-				var oUser = sap.ushell.Container.getUser();
-				if (oUser) {
-					sap.m.MessageToast.show("Welcome " + oUser.getFullName());
-				}
-				var queryString = hash.split('?')[1]; // "EmpId=00011915&ActId=Z7"
-				if (queryString) {
-					var params = new URLSearchParams(queryString);
-					_self.empId = params.get("EmpId");
-					_self.actId = params.get("ActId");
-					_self.InstanceID = params.get("InstanceID");
-				}
-				this.loadEmployeeData(_self.empId, _self.actId, _self.loginId);
-			} else {
-				//_self.empId = "00011915";
-				//_self.loginId = "ROI_FRD"; //Hardcoded
-				this.loadEmployeeData("00011915", "Z7", "P00011779"); // run for local enviroment
+			var oParams = this._readStartupParameters();
+
+			this.empId = oParams.EmpId;
+			this.actId = oParams.ActId;
+			this.requestId = oParams.RequestId;
+			this.loginId = this._getLoginId();
+
+			var aMissing = [];
+			if (!this.empId) { aMissing.push("EmpId"); }
+			if (!this.actId) { aMissing.push("ActId"); }
+			if (!this.requestId) { aMissing.push("RequestId"); }
+			if (!this.loginId) { aMissing.push("UserId"); }
+
+			if (aMissing.length > 0) {
+				console.error("[ZRETMNTAPPREJ] Missing startup parameter(s): " + aMissing.join(", "),
+					{ hash: window.location.hash, search: window.location.search, resolved: oParams });
+				this.getView().getModel("employeeModel") &&
+					this.getView().getModel("employeeModel").setProperty("/formVisible", false);
+				MessageBox.error(
+					"This request cannot be opened. Missing parameter(s): " + aMissing.join(", ") + ". " +
+					"Please open the task from the Workflow Inbox."
+				);
+				return;
 			}
+
+			this.loadEmployeeData(this.empId, this.actId, this.loginId, this.requestId);
 		},
-		loadEmployeeData: function (empId, actionId, loginId) {
+
+		/**
+		 * Resolves EmpId / ActId / RequestId. Nothing is hardcoded - the values must come
+		 * from the launch context, in this order of precedence:
+		 *   1. FLP component startup parameters (set by the launchpad / SWFVISU task link)
+		 *   2. the intent hash   -> #zretapprej-approve?EmpId=..&ActId=..&RequestId=..
+		 *   3. the page query string -> index.html?EmpId=..&ActId=..&RequestId=..  (standalone / local run)
+		 * @private
+		 * @returns {object} { EmpId, ActId, RequestId }
+		 */
+		_readStartupParameters: function () {
+			// 1. FLP startup parameters - values arrive as arrays
+			var oComponentData = this.getOwnerComponent().getComponentData() || {};
+			var oStartup = oComponentData.startupParameters || {};
+			function fromStartup(sKey) {
+				var aValue = oStartup[sKey];
+				return (aValue && aValue.length) ? String(aValue[0]).trim() : "";
+			}
+
+			// 2. intent hash  +  3. page query string
+			var sHashQuery = (window.location.hash || "").split("?")[1] || "";
+			var oHash = new URLSearchParams(sHashQuery);
+			var oSearch = new URLSearchParams(window.location.search || "");
+			function fromUrl(sKey) {
+				var sValue = oHash.get(sKey) || oSearch.get(sKey) || "";
+				return sValue.trim();
+			}
+
+			function resolve(sKey) {
+				return fromStartup(sKey) || fromUrl(sKey);
+			}
+
+			return {
+				EmpId: resolve("EmpId"),
+				ActId: resolve("ActId") || resolve("ActionId"),
+				// The workflow request key: current links send "RequestId",
+				// older SWFVISU links sent "InstanceID" - accept both.
+				RequestId: resolve("RequestId") || resolve("InstanceID")
+			};
+		},
+
+		/**
+		 * Logged-on user id from the launchpad. Empty when running standalone.
+		 * @private
+		 * @returns {string} the user id
+		 */
+		_getLoginId: function () {
+			if (!window.sap || !sap.ushell || !sap.ushell.Container) {
+				return "";
+			}
+			var sId = sap.ushell.Container.getService("UserInfo").getId() || "";
+			var oUser = sap.ushell.Container.getUser();
+			if (oUser) {
+				MessageToast.show("Welcome " + oUser.getFullName());
+			}
+			return sId.trim();
+		},
+		loadEmployeeData: function (empId, actionId, loginId, requestId) {
 			var oView = this.getView();
 			var sEmpId = empId;
 			var sActionID = actionId;
 			var sLoginId = loginId;
+			var sRequestId = requestId || this.requestId || "";
 			// Create or get existing JSON model
 			var oEmpModel = oView.getModel("employeeModel");
 			if (!oEmpModel) {
@@ -90,10 +152,24 @@ sap.ui.define([
 				new sap.ui.model.Filter("ActionId", sap.ui.model.FilterOperator.EQ, sActionID),
 				new sap.ui.model.Filter("UserId", sap.ui.model.FilterOperator.EQ, sLoginId)
 			];
-			// Open Task: pass workflow InstanceID (from SWFVISU URL) to backend
-			if (this.InstanceID) {
-				aFilters.push(new sap.ui.model.Filter("InstanceID", sap.ui.model.FilterOperator.EQ, this.InstanceID));
+			// Open Task: pass the workflow RequestId (from the FLP / SWFVISU URL) to the backend
+			// so MYWORKLISTCNFRMS_GET_ENTITYSET receives it in IT_FILTER_SELECT_OPTIONS.
+			if (sRequestId) {
+				aFilters.push(new sap.ui.model.Filter("RequestId", sap.ui.model.FilterOperator.EQ, sRequestId));
 			}
+
+			/* ---- DEBUG: what is being sent to MYWORKLISTCNFRMS_GET_ENTITYSET ---- */
+			console.log("[ZRETMNTAPPREJ] GET /MyWorkListCnfrmSet -> filters being sent:", {
+				EmpId: sEmpId,
+				ActionId: sActionID,
+				UserId: sLoginId,
+				RequestId: sRequestId || "(EMPTY - not sent!)"
+			});
+			console.log("[ZRETMNTAPPREJ] URL hash:", window.location.hash);
+			console.log("[ZRETMNTAPPREJ] filter count:", aFilters.length,
+				aFilters.map(function (f) { return f.sPath + " eq '" + f.oValue1 + "'"; }).join(" and "));
+			/* -------------------------------------------------------------------- */
+
 			oView.setBusy(true);
 			oDataModel.read("/MyWorkListCnfrmSet", {
 				filters: aFilters,
@@ -132,7 +208,7 @@ sap.ui.define([
 				}.bind(this),
 				error: function (oError) {
 					oView.setBusy(false);
-					console.error("Error fetching employee details:", oError);
+					console.error("Error fetching employee details:", oError.statusCode, oError.statusText, oError.responseText);
 					sap.m.MessageToast.show("Failed to fetch employee details.");
 				}
 			});

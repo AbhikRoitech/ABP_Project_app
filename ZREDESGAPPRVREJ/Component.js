@@ -54,7 +54,7 @@ sap.ui.define([
 
 			var oStartup = oComponentData.startupParameters || {};
 			var oParams = {};
-			["EmpId", "ActId", "InstanceID"].forEach(function (sKey) {
+			["EmpId", "ActId", "RequestId", "InstanceID"].forEach(function (sKey) {
 				if (oStartup[sKey] && oStartup[sKey][0]) {
 					oParams[sKey] = oStartup[sKey][0];
 				}
